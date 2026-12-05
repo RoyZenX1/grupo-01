@@ -1,0 +1,1 @@
+{"name":"portal-talleres-express","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node --env-file=.env server.mjs","dev":"node --watch --env-file=.env server.mjs","test":"node --test","test:domain":"node --test domain.test.mjs"},"dependencies":{"express":"^5.1.0","cors":"^2.8.5"}}
