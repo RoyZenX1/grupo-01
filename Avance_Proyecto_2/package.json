@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "api": "json-server db.json --port 3000 --host 127.0.0.1",
-    "api:watch": "json-server db.json --port 3000 --host 127.0.0.1 --watch"
+    "api:watch": "json-server db.json --port 3000 --host 127.0.0.1 --watch",
+    "api:express": "npm --prefix api run dev",
+    "api:express:test": "npm --prefix api test"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

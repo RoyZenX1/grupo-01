@@ -1,0 +1,18 @@
+{
+  "name": "avance-proyecto-2-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file=.env server.mjs",
+    "start": "node --env-file=.env server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

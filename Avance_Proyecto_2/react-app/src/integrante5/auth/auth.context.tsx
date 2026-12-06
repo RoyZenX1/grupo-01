@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { RolUsuario, Usuario } from './auth.types'
-import { USUARIOS_DEMO } from './usuarios.demo'
+import { iniciarSesion } from './auth.api'
 
 const CLAVE_SESION = 'nexocargo.sesion'
 
@@ -35,26 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<Usuario | null>(leerSesionGuardada)
 
   const login = useCallback(async (email: string, password: string) => {
-    // Simulación académica: pequeña espera para reproducir un inicio de sesión.
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    const encontrado = USUARIOS_DEMO.find(
-      (candidato) =>
-        candidato.email.toLocaleLowerCase('es-PE') ===
-          email.trim().toLocaleLowerCase('es-PE') &&
-        candidato.password === password,
-    )
-
-    if (!encontrado) {
-      throw new Error('Correo o contraseña incorrectos.')
-    }
-
-    const sesion: Usuario = {
-      id: encontrado.id,
-      nombre: encontrado.nombre,
-      email: encontrado.email,
-      rol: encontrado.rol,
-    }
+    const sesion = await iniciarSesion(email, password)
     window.localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion))
     setUsuario(sesion)
     return sesion

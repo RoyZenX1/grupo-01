@@ -26,7 +26,7 @@ describe('obtenerVehiculoPorCodigo', () => {
 
     await expect(obtenerVehiculoPorCodigo('VEH-001')).resolves.toEqual(vehiculo)
     expect(fetchMock.mock.calls[0][0]).toBe(
-      'http://127.0.0.1:3000/vehiculos?codigo=VEH-001',
+      'http://127.0.0.1:3001/api/vehiculos?codigo=VEH-001',
     )
   })
 

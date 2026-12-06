@@ -1,4 +1,4 @@
-const apiBaseUrl = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3000')
+const apiBaseUrl = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3001/api')
   .replace(/\/+$/, '')
 
 async function requestJson(
@@ -8,7 +8,23 @@ async function requestJson(
   const response = await fetch(`${apiBaseUrl}${path}`, init)
   if (!response.ok) {
     const detail = await response.text()
-    throw new Error(detail || `La API respondió con el estado ${response.status}.`)
+    let message = detail || `La API respondió con el estado ${response.status}.`
+    if (detail) {
+      try {
+        const payload: unknown = JSON.parse(detail)
+        if (
+          typeof payload === 'object' &&
+          payload !== null &&
+          'message' in payload &&
+          typeof payload.message === 'string'
+        ) {
+          message = payload.message
+        }
+      } catch {
+        // Keep the response text when the server does not return JSON.
+      }
+    }
+    throw new Error(message)
   }
   if (response.status === 204) return undefined
   return response.json()
