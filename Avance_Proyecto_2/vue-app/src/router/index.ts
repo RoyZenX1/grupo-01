@@ -4,7 +4,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', redirect: '/clientes' },
+    { path: '/', redirect: '/cotizaciones' },
     {
       path: '/clientes',
       name: 'clientes',

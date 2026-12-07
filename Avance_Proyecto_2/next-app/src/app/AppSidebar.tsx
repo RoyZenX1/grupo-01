@@ -7,9 +7,7 @@ import { useAuth } from "./auth/AuthContext";
 
 const navigation = [
   { path: "/", label: "Dashboard", icon: "⌂" },
-  { path: "/clientes", label: "Clientes", icon: "♙" },
   { path: "/vehiculos", label: "Vehículos", icon: "▤" },
-  { path: "/cotizaciones", label: "Cotizaciones", icon: "▣" },
   { path: "/ordenes", label: "Órdenes", icon: "➜" },
   { path: "/reportes", label: "Reportes", icon: "▦", adminOnly: true },
 ];
