@@ -1,0 +1,3 @@
+{"timestamp":"00:00:03.156","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:03.157","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable."}
+{"timestamp":"00:00:03.158","source":"Server","level":"LOG","message":"✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable."}
