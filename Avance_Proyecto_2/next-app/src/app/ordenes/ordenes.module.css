@@ -1,0 +1,497 @@
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px;
+}
+
+.panelHeading h2 {
+  margin: 0;
+  color: var(--azul);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.panelHeading p {
+  margin: 7px 0 0;
+  color: var(--gris);
+  font-size: 0.92rem;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.summaryCard {
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.summaryCard h3 {
+  margin: 0 0 10px;
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+.summaryCard p {
+  margin: 0;
+  color: var(--azul);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(160px, 1fr);
+  gap: 14px;
+  padding: 0 24px 20px;
+}
+
+.filterLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--texto);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.search,
+.filterControl {
+  display: block;
+  width: 100%;
+}
+
+.search input,
+.filterControl select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: var(--texto);
+}
+
+.search input:focus,
+.filterControl select:focus {
+  border-color: var(--azul-oscuro);
+  box-shadow: 0 0 0 3px rgb(43 63 82 / 14%);
+}
+
+.resultsLine {
+  padding: 0 24px 14px;
+  color: var(--gris);
+  font-size: 0.82rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--borde);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 13px 20px;
+  background: #f8fafb;
+  color: var(--gris);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.table td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto);
+  font-size: 0.9rem;
+}
+
+.table tbody tr:hover {
+  background: #fffaf3;
+}
+
+.code {
+  color: var(--azul) !important;
+  font-weight: 750;
+}
+
+.statusSelect {
+  min-width: 136px;
+  padding: 6px 26px 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pending {
+  border-color: #d5dbe3;
+  background: #eef1f5;
+  color: #475569;
+}
+
+.programmed {
+  border-color: #f0c85a;
+  background: #fff4d6;
+  color: #946c00;
+}
+
+.inRoute {
+  border-color: #9bbcf2;
+  background: #e7f0ff;
+  color: #285b9f;
+}
+
+.completed {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cancelled {
+  border-color: #efb0b0;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.empty {
+  height: 120px;
+  color: var(--gris) !important;
+  text-align: center;
+}
+
+.error {
+  margin: 0 24px 16px;
+  padding: 10px 12px;
+  border: 1px solid #efcaca;
+  border-radius: 7px;
+  color: var(--peligro-texto);
+  background: var(--peligro-fondo);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .panelHeading {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+    padding: 0 20px 18px;
+  }
+
+  .resultsLine {
+    padding: 0 20px 14px;
+  }
+}
+
+
+.newButton {
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 7px;
+  background: var(--azul);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.newButton:hover {
+  background: var(--azul-oscuro);
+}
+
+@media (max-width: 640px) {
+  .newButton {
+    width: 100%;
+  }
+}
+
+
+/* ===== MODAL NUEVA ORDEN ===== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 60%);
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--blanco);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 22%);
+}
+
+.modalHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.modalHeading h2 {
+  margin: 0;
+  color: var(--azul);
+  font-size: 1.35rem;
+}
+
+.modalHeading p {
+  margin: 7px 0 0;
+  color: var(--gris);
+  font-size: 0.88rem;
+}
+
+.modalEyebrow {
+  color: var(--azul-oscuro) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.closeButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: white;
+  color: var(--gris);
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.closeButton:hover {
+  background: #f1f4f7;
+  color: var(--azul);
+}
+
+.modalBody {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+}
+
+.formSection {
+  display: grid;
+  gap: 15px;
+}
+
+.formSection h3 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borde);
+  color: var(--azul);
+  font-size: 0.95rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.formField {
+  display: grid;
+  gap: 8px;
+  color: var(--texto);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.formField input,
+.formField select {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formField input:focus,
+.formField select:focus {
+  border-color: var(--azul-oscuro);
+  box-shadow: 0 0 0 3px rgb(43 63 82 / 13%);
+}
+
+.formField input:disabled {
+  background: #f1f4f7;
+  color: var(--gris);
+  cursor: not-allowed;
+}
+
+.formNotice {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 25px;
+  border-top: 1px solid var(--borde);
+  background: #fafbfc;
+}
+
+.cancelButton,
+.saveButton {
+  min-height: 41px;
+  padding: 0 19px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cancelButton {
+  border: 1px solid var(--borde);
+  background: white;
+  color: var(--texto);
+}
+
+.cancelButton:hover {
+  background: #f1f4f7;
+}
+
+.saveButton {
+  border: none;
+  background: var(--azul);
+  color: white;
+}
+
+.saveButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .modalOverlay {
+    padding: 10px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modalHeading,
+  .modalBody {
+    padding: 18px;
+  }
+
+  .modalFooter {
+    padding: 15px 18px;
+  }
+}
+
+
+/* ===== EFECTO GLASS PARA EL MODAL ===== */
+
+.modalOverlay {
+  background: rgba(10, 20, 35, 0.35);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.modal {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.modalHeading {
+  background: rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.modalBody {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.formField input,
+.formField select {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(120, 140, 160, 0.30);
+  border-radius: 9px;
+}
+
+.formField input:focus,
+.formField select:focus {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--azul-oscuro);
+}
+
+.formField input:disabled {
+  background: rgba(220, 228, 237, 0.45);
+}
+
+.modalFooter {
+  background: rgba(255, 255, 255, 0.20);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.40);
+  border-color: rgba(120, 140, 160, 0.30);
+}
+

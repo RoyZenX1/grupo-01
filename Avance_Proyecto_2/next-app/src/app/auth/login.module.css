@@ -1,0 +1,144 @@
+.loginPage {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--fondo);
+}
+
+.loginCard {
+  width: min(100%, 430px);
+  padding: 32px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--blanco);
+  box-shadow: 0 20px 50px -24px rgb(35 51 66 / 28%);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.brand strong {
+  color: var(--azul);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.brand strong::before {
+  margin-right: 8px;
+  color: var(--naranja);
+  content: "◉";
+}
+
+.brand span {
+  margin-top: 4px;
+  color: var(--gris);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.loginCard h1 {
+  margin: 0;
+  color: var(--azul);
+  font-size: 1.55rem;
+  text-align: center;
+}
+
+.intro {
+  margin: 7px 0 22px;
+  color: var(--gris);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.error {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #efcaca;
+  border-radius: 7px;
+  color: var(--peligro-texto);
+  background: var(--peligro-fondo);
+  font-size: 0.85rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form label {
+  margin-top: 8px;
+  color: #53606d;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.form input {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #cbd2dc;
+  border-radius: 7px;
+  color: var(--texto);
+  background: #fff;
+}
+
+.form input:focus {
+  border-color: #b98016;
+  outline: 3px solid rgb(245 184 61 / 25%);
+}
+
+.form button {
+  min-height: 42px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: var(--azul);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.form button:hover:not(:disabled) {
+  background: var(--azul-oscuro);
+}
+
+.form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.demoAccounts {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid #f0dfb8;
+  border-radius: 9px;
+  background: var(--naranja-claro);
+}
+
+.demoAccounts h2 {
+  margin: 0 0 8px;
+  color: var(--azul);
+  font-size: 0.9rem;
+}
+
+.demoAccounts p {
+  margin: 5px 0;
+  color: #59616b;
+  font-size: 0.8rem;
+}
+
+.demoAccounts small {
+  display: block;
+  margin-top: 10px;
+  color: var(--gris);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}

@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --azul: #233342;
+  --azul-oscuro: #2b3f52;
+  --naranja: #f5b83d;
+  --naranja-claro: #fff7df;
+  --fondo: #f5f6f8;
+  --blanco: #fff;
+  --texto: #252934;
+  --gris: #8b909c;
+  --borde: #e8eaf0;
+  --sombra: 0 5px 16px rgb(35 51 66 / 7%);
+  --peligro: #b83a3a;
+  --peligro-fondo: #fde4e4;
+  --peligro-texto: #9b1c1c;
+  --foco: #8b4e00;
+
+  font-family: Inter, 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  font-size: 15px;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
