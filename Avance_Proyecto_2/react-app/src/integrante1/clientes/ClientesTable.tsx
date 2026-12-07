@@ -29,8 +29,9 @@ export function ClientesTable({
   onEliminar,
 }: ClientesTableProps) {
   const [confirmacionId, setConfirmacionId] = useState<string | null>(null)
-
+//Si tiene un ID, muestra la pregunta «¿Eliminar?
   const esAdministrador = useAuth().tieneRol('Administrador')
+  //Verificar el rol del usuario
 
   return (
     <section className="workspace-card clientes-tabla-card">

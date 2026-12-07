@@ -43,7 +43,17 @@ export function createStore(initialData = loadSeedData()) {
       }
 
       const collection = getCollection(name);
-      const id = data.id == null ? randomUUID() : String(data.id);
+      let id;
+
+      if (data.id == null && name === 'clientes') {
+        const ids = collection
+          .map((item) => Number(item.id))
+          .filter((value) => Number.isSafeInteger(value) && value > 0);
+
+        id = String(Math.max(0, ...ids) + 1);
+      } else {
+        id = data.id == null ? randomUUID() : String(data.id);
+      }
       if (!id.trim()) {
         throw new HttpError(422, 'El identificador no puede estar vacío.');
       }

@@ -13,6 +13,7 @@ import { mensajeError } from '../../shared/api/http'
 import { Encabezado } from '../../shared/components/Encabezado'
 import { EstadoConsulta } from '../../shared/components/EstadoConsulta'
 
+//reutilizacion e importacion de otros componentes
 import { ClienteDetail } from './ClienteDetail'
 import { ClientesForm } from './ClientesForm'
 import { ClientesTable } from './ClientesTable'
@@ -30,6 +31,7 @@ import {
 
 import './clientes.css'
 
+//Normaliza el texto para que la búsqueda no distinga entre mayúsculas, minúsculas o tildes.
 function normalizar(texto: string): string {
   return texto
     .toLocaleLowerCase('es-PE')
@@ -57,6 +59,7 @@ export function ClientesPage() {
     queryKey: CLIENTES_QUERY_KEY,
     queryFn: listarClientes,
   })
+
 
   const clientes = useMemo(
     () => clientesQuery.data ?? [],
@@ -127,6 +130,8 @@ export function ClientesPage() {
   }, [ordenados, paginaActual])
 
 
+  //Operaciones para registrar, editar y eliminar
+  // registrar 
   const crearMutation = useMutation({
     mutationFn: crearCliente,
     onSuccess: () => {
@@ -137,6 +142,7 @@ export function ClientesPage() {
     },
   })
 
+// editar
   const editarMutation = useMutation({
     mutationFn: ({
       id,
@@ -154,6 +160,7 @@ export function ClientesPage() {
     },
   })
 
+  // eliminar
   const eliminarMutation = useMutation({
     mutationFn: eliminarCliente,
 
@@ -167,6 +174,7 @@ export function ClientesPage() {
       })
     },
   })
+
 
   function guardar(values: ClienteFormValues) {
     const datos: ClienteWrite = {
@@ -186,6 +194,7 @@ export function ClientesPage() {
     }
   }
 
+  //Esta función permite volver a mostrar los clientes sin los filtros aplicados.
   function limpiarFiltros() {
     setBusqueda('')
     setTipoIdentificacion('todos')
@@ -196,15 +205,20 @@ export function ClientesPage() {
   const seleccionado = clientes.find(
     (cliente) => cliente.id === seleccionadoId,
   )
+  //Busca dentro de la lista al cliente cuyo identificador coincide con el seleccionado.
 
   const errorMutacion =
     crearMutation.error ??
     editarMutation.error ??
     eliminarMutation.error
+  //Aquí identifico qué cliente está seleccionado y también controlo los posibles errores de las operaciones para mostrarlos en la interfaz."
 
   const hayFiltros =
     busqueda !== '' || tipoIdentificacion !== 'todos'
 
+
+
+    //Todo lo que está dentro de ese return representa la interfaz que React muestra en pantalla.
   return (
     <main className="workspace-page clientes-page">
 
@@ -217,6 +231,7 @@ export function ClientesPage() {
         cargando={clientesQuery.isLoading}
         error={clientesQuery.error}
         onReintentar={() => void clientesQuery.refetch()}
+        //controla si la consulta está cargando, si ocurrió un error y permite volver a intentar la consulta.
       >
         <section className="kpi-grid" aria-label="Resumen de clientes">
           <article className="kpi-card">
@@ -345,6 +360,7 @@ export function ClientesPage() {
                 cliente={seleccionado}
                 onCerrar={() => setSeleccionadoId(undefined)}
               />
+              //El detalle solamente aparece cuando existe un cliente seleccionado.
             )}
 
             <ClientesTable
