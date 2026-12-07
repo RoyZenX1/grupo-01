@@ -2,3 +2,18 @@ node_modules/
 dist/
 .angular/
 package-lock.json
+
+# Next.js
+.next/
+out/
+
+# Variables de entorno (nunca subir secretos)
+.env
+.env.local
+.env.*.local
+
+# Build y caché
+coverage/
+*.log
+.turbo/
+.cache/
