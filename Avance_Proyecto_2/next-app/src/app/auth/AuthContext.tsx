@@ -4,8 +4,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
-  useSyncExternalStore,
+  useState,
   type ReactNode,
 } from "react";
 import { iniciarSesion } from "./actions";
@@ -24,20 +25,6 @@ type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-
-function obtenerSnapshot(): string | null {
-  if (typeof window === "undefined") return SERVER_SNAPSHOT;
-  return window.localStorage.getItem(SESSION_KEY);
-}
-
-function suscribirse(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(SESSION_EVENT, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(SESSION_EVENT, callback);
-  };
-}
 
 function parsearSesion(stored: string | null): Usuario | null {
   if (!stored || stored === SERVER_SNAPSHOT) return null;
@@ -70,11 +57,23 @@ function parsearSesion(stored: string | null): Usuario | null {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const snapshot = useSyncExternalStore(
-    suscribirse,
-    obtenerSnapshot,
-    () => SERVER_SNAPSHOT,
-  );
+  const [snapshot, setSnapshot] = useState<string | null>(SERVER_SNAPSHOT);
+
+  useEffect(() => {
+    const actualizarSnapshot = () => {
+      setSnapshot(window.localStorage.getItem(SESSION_KEY));
+    };
+
+    window.addEventListener("storage", actualizarSnapshot);
+    window.addEventListener(SESSION_EVENT, actualizarSnapshot);
+    actualizarSnapshot();
+
+    return () => {
+      window.removeEventListener("storage", actualizarSnapshot);
+      window.removeEventListener(SESSION_EVENT, actualizarSnapshot);
+    };
+  }, []);
+
   const usuario = parsearSesion(snapshot);
   const cargando = snapshot === SERVER_SNAPSHOT;
 

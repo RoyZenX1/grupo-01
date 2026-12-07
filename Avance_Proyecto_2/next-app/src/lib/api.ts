@@ -1,5 +1,4 @@
 
-
 import {
   esVehiculo,
   type EstadoVehiculo,
